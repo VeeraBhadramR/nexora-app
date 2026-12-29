@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'auth_provider.dart';
-import 'login_screen.dart' show _NexoraLogo, _NexoraField;
+import '../../../shared/widgets/nexora_form_widgets.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -68,19 +68,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _NexoraLogo(cs: cs),
+                  const NexoraLogo(),
                   const SizedBox(height: 40),
-
-                  Text('Create account', style: tt.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
+                  Text('Create account',
+                      style: tt.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
-                  Text('Join NEXORA AI and get started', style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+                  Text('Join NEXORA AI and get started',
+                      style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
                   const SizedBox(height: 32),
-
                   Form(
                     key: _formKey,
                     child: Column(
                       children: [
-                        _NexoraField(
+                        NexoraField(
                           controller: _nameCtrl,
                           label: 'Full Name',
                           hint: 'Veerabhadram R',
@@ -91,7 +91,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           },
                         ),
                         const SizedBox(height: 16),
-                        _NexoraField(
+                        NexoraField(
                           controller: _emailCtrl,
                           label: 'Email',
                           hint: 'you@example.com',
@@ -104,14 +104,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           },
                         ),
                         const SizedBox(height: 16),
-                        _NexoraField(
+                        NexoraField(
                           controller: _passCtrl,
                           label: 'Password',
                           hint: 'Min 8 characters',
                           obscureText: _obscure,
                           enabled: !isLoading,
                           suffixIcon: IconButton(
-                            icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                            icon: Icon(_obscure
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined),
                             onPressed: () => setState(() => _obscure = !_obscure),
                           ),
                           validator: (v) {
@@ -121,7 +123,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           },
                         ),
                         const SizedBox(height: 16),
-                        _NexoraField(
+                        NexoraField(
                           controller: _confirmCtrl,
                           label: 'Confirm Password',
                           hint: '••••••••',
@@ -136,7 +138,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-
                   FilledButton(
                     onPressed: isLoading ? null : _submit,
                     style: FilledButton.styleFrom(
@@ -149,20 +150,20 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             width: 20,
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                           )
-                        : const Text('Create Account', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                        : const Text('Create Account',
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                   ),
                   const SizedBox(height: 20),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('Already have an account? ', style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+                      Text('Already have an account? ',
+                          style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
                       GestureDetector(
                         onTap: isLoading ? null : () => context.go('/login'),
-                        child: Text(
-                          'Sign in',
-                          style: tt.bodyMedium?.copyWith(color: cs.primary, fontWeight: FontWeight.w700),
-                        ),
+                        child: Text('Sign in',
+                            style: tt.bodyMedium
+                                ?.copyWith(color: cs.primary, fontWeight: FontWeight.w700)),
                       ),
                     ],
                   ),
