@@ -1,0 +1,51 @@
+name: nexora_app
+description: NEXORA AI Smart Ring App
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.0.0
+
+  # Network
+  dio: ^5.4.0
+
+  # BLE
+  flutter_blue_plus: ^1.31.5
+
+  # Secure storage
+  flutter_secure_storage: ^9.0.0
+
+  # Notifications
+  flutter_local_notifications: ^17.0.0
+
+  # Speech
+  speech_to_text: ^6.6.0
+  flutter_tts: ^4.0.2
+
+  # Utils
+  shared_preferences: ^2.2.3
+  permission_handler: ^11.3.0
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.4.0
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

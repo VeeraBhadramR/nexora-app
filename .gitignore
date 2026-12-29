@@ -1,0 +1,13 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.g.dart
+*.freezed.dart
+*.iml
+.idea/
+.vscode/
+local.properties
+android/key.properties
+android/app/google-services.json
