@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../auth/presentation/auth_provider.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -63,6 +64,18 @@ class DashboardScreen extends ConsumerWidget {
             Text('Your ring is not paired yet.', style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
             const SizedBox(height: 32),
 
+            // AI Assistant button
+            FilledButton.icon(
+              onPressed: () => context.push('/assistant'),
+              icon: const Icon(Icons.auto_awesome_rounded),
+              label: const Text('Ask NEXORA AI'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(double.infinity, 50),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              ),
+            ),
+            const SizedBox(height: 20),
+
             // Ring status card
             Container(
               width: double.infinity,
@@ -84,7 +97,7 @@ class DashboardScreen extends ConsumerWidget {
                       textAlign: TextAlign.center),
                   const SizedBox(height: 20),
                   OutlinedButton.icon(
-                    onPressed: () {},
+                    onPressed: () => context.push('/ring'),
                     icon: const Icon(Icons.search),
                     label: const Text('Scan for Ring'),
                     style: OutlinedButton.styleFrom(

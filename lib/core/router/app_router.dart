@@ -6,6 +6,8 @@ import '../../features/auth/presentation/auth_provider.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
+import '../../features/assistant/presentation/assistant_screen.dart';
+import '../../features/ring/presentation/ring_screen.dart';
 
 // Bridges Riverpod state changes to GoRouter's ChangeNotifier refresh
 class _AuthChangeNotifier extends ChangeNotifier {
@@ -40,6 +42,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),
       GoRoute(path: '/dashboard', builder: (_, __) => const DashboardScreen()),
+      GoRoute(path: '/assistant', builder: (_, __) => const AssistantScreen()),
+      GoRoute(path: '/ring', builder: (_, __) => const RingScreen()),
     ],
   );
 });

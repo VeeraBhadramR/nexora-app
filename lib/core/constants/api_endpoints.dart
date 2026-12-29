@@ -1,5 +1,5 @@
 class ApiEndpoints {
-  static const String baseUrl = 'http://localhost:8000/api/v1';
+  static const String baseUrl = 'http://192.168.31.123:8000/api/v1';
 
   // Auth
   static const String register = '/auth/register';
@@ -11,6 +11,7 @@ class ApiEndpoints {
   static const String me = '/users/me';
 
   // AI
+  static const String aiTextQuery = '/ai/text-query';
   static const String textQuery = '/ai/text-query';
   static const String voiceQuery = '/ai/voice-query';
 
